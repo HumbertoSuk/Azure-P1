@@ -1,0 +1,13 @@
+### SmartGrow - Prueba LOCAL via FastAPI Backend
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "Temperatura": 28,
+  "Humedad": 55,
+  "Lluvia": 10,
+  "Radiacion": 180,
+  "Cultivo": "Maiz",
+  "Fertilizacion": "Alta",
+  "Riego": "Mucho"
+}

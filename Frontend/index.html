@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SmartGrow – Predicción de Rendimiento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="app-header">
+      <div class="app-title">SmartGrow – Predicción de Rendimiento</div>
+      <span class="app-badge">FastAPI + Azure ML</span>
+    </div>
+    <div class="app-subtitle">
+      Ingresa las condiciones del cultivo y el modelo <strong>clasificará el rendimiento esperado</strong>
+      como <strong>Alto</strong>, <strong>Medio</strong> o <strong>Bajo</strong>.
+    </div>
+
+    <form id="form-smartgrow">
+      <div class="grid">
+
+        <!-- Temperatura -->
+        <div class="field">
+          <label for="temp">Temperatura (°C)</label>
+          <input id="temp" 
+                 type="number" 
+                 step="0.1" 
+                 required 
+                 value="28"
+                 min="0"
+                 max="50"
+                 />
+        </div>
+
+        <!-- Humedad -->
+        <div class="field">
+          <label for="hum">Humedad (%)</label>
+          <input id="hum" 
+                 type="number" 
+                 step="1" 
+                 required 
+                 value="55"
+                 min="0"
+                 max="100"
+                 />
+        </div>
+
+        <!-- Lluvia -->
+        <div class="field">
+          <label for="lluvia">Lluvia (mm)</label>
+          <input id="lluvia" 
+                 type="number" 
+                 step="0.1" 
+                 required 
+                 value="10"
+                 min="0"
+                 max="500"
+                 />
+        </div>
+
+        <!-- Radiación -->
+        <div class="field">
+          <label for="rad">Radiación (W/m²)</label>
+          <input id="rad" 
+                 type="number" 
+                 step="1" 
+                 required 
+                 value="180"
+                 min="0"
+                 max="2000"
+                 />
+        </div>
+
+        <!-- Cultivo -->
+        <div class="field">
+          <label for="cultivo">Cultivo</label>
+          <select id="cultivo" required>
+            <option value="">Selecciona…</option>
+            <option>Maiz</option>
+            <option>Trigo</option>
+          </select>
+        </div>
+
+        <!-- Fertilización -->
+        <div class="field">
+          <label for="fert">Fertilización</label>
+          <select id="fert" required>
+            <option value="">Selecciona…</option>
+            <option>Alta</option>
+            <option>Media</option>
+            <option>Baja</option>
+          </select>
+        </div>
+
+        <!-- Riego -->
+        <div class="field">
+          <label for="riego">Riego</label>
+          <select id="riego" required>
+            <option value="">Selecciona…</option>
+            <option>Mucho</option>
+            <option>Medio</option>
+            <option>Poco</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="btn-predict">
+          ▶ Predecir rendimiento
+        </button>
+        <div class="status" id="status-text">
+          Listo para predecir.
+        </div>
+      </div>
+
+      <div id="error" class="error"></div>
+
+      <div class="result-card" id="result-card" style="display:none;">
+        <div class="result-title">Rendimiento esperado</div>
+        <div class="result-value" id="result-value">—</div>
+        <div id="result-pill"></div>
+        <div class="small">
+          Resultado devuelto por FastAPI, que a su vez consume el endpoint de Azure ML.
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
